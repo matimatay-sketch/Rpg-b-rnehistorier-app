@@ -29,6 +29,12 @@ Indtil videre (i `PLANER` i `js/plus.js`): **199 kr. om året** med 7 dages grat
 3. `LK.plus.koeb` og `LK.plus.gendan` bruger Google Play Billing via Digital Goods API og Payment Request API i stedet for demo.
 4. En lille server tjekker købet hos Google, før Plus gives (købsbeviset kan ellers forfalskes).
 5. Privatlivspolitikken nævner købet (Google håndterer betalingen; vi gemmer kun, at familien har Plus).
-6. Sæt `LAAS_SLAAET_TIL = true`, og ret enhedstesten.
+6. **Fjern demo-købet**, eller begræns det til forhåndsvisningen: med `?plus=demo` kan alle ellers "købe" Plus gratis. `LK.plus.koeb` må kun give Plus efter et køb, serveren har godkendt.
+7. Sæt `LAAS_SLAAET_TIL = true`, og ret enhedstesten.
+
+## Plus til familie og venner
+
+- **Google Play:** kampagnekoder (Play Console → Kampagner) giver en gratis periode på abonnementet, og **Familiebibliotek** slået til på abonnementet lader den betalende dele Plus med sin Google-familiegruppe.
+- **Web-versionen:** egne gavekoder, som serveren tjekker (kode, evt. slutdato, kan slettes igen). Brug dem ikke til at låse op i Google Play-appen uden at tjekke Googles betalingsregler først.
 
 Forældrespærren (et gangestykke med tal fra 6 til 9) står foran alle priser og køb, som Googles Families-regler og Apples Kids-regler kræver.
