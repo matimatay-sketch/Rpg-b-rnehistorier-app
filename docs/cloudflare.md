@@ -11,7 +11,7 @@ Cloudflare bruger "Workers med statiske filer". Konfigurationen står i `wrangle
    - **Project name:** `lanterneskoven` (skal være det samme som `name` i `wrangler.jsonc`)
    - **Build command:** `sh tools/byg-web.sh`
    - **Deploy command:** `npx wrangler deploy`
-   - **Preview command:** `npx wrangler versions upload`
+   - **Preview command:** `npx wrangler preview` (som Cloudflare foreslår)
    - **Enable Preview builds:** til. **Protect with Cloudflare Access:** fra.
    - **Path:** `/`
    - **API token:** "Create new token", navn fx `lanterneskoven-builds`
