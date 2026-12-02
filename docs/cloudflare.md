@@ -28,3 +28,9 @@ Cloudflare bruger "Workers med statiske filer". Konfigurationen står i `wrangle
 
 - **`.well-known/assetlinks.json`** (Google Plays bekræftelsesfil) lægges i repoets rod og kommer automatisk med.
 - **Serveren til Plus-køb** bliver en Cloudflare Worker på `lanterneskoven.download/api/...` (se `docs/plus.md`).
+
+## Omdirigering og service workeren
+
+`www.lanterneskoven.download` sendes videre til `lanterneskoven.download` med en Redirect Rule (skabelonen "Redirect from WWW to Root"). Service workeren henter siden med `redirect: 'manual'`, så browseren selv følger en omdirigering i stedet for at vise den gemte app på den gamle adresse (testen "en omdirigering af selve siden følges" i `tests/e2e/offline.test.cjs`).
+
+**Flytter appen en dag til et nyt domæne** (fx `lanterneskoven.dk`): lad `/sw.js` på det gamle domæne være tilgængelig uden omdirigering i en overgang. En browser kan ikke opdatere en service worker, hvis `sw.js` omdirigeres, så familier med en gammel service worker ville ellers sidde fast. Undtag stien i omdirigeringen, fx med udtrykket `(http.host eq "gammelt.domæne" and http.request.uri.path ne "/sw.js")`.

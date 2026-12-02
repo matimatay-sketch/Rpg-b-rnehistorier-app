@@ -167,6 +167,27 @@ test('en ny udgave af en historie vises ved næste besøg, selvom service worker
   }
 });
 
+// Fx www.lanterneskoven.download -> lanterneskoven.download, eller en senere flytning til et nyt domæne:
+// service workeren skal lade browseren følge omdirigeringen, også til en anden adresse, i stedet for at vise den gemte side.
+test('en omdirigering af selve siden følges, også når service workeren styrer siden', async () => {
+  const ny = await startServer();
+  try {
+    const { context, page, fejl } = await nySide('2026-11-25T12:00:00', true);
+    await page.goto(server.base + 'index.html');
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.reload();
+    assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller), 'service workeren styrer siden');
+    await context.route(server.base + 'flyttet.html', r => r.fulfill({ status: 301, headers: { location: ny.base + 'index.html' } }));
+    await page.goto(server.base + 'flyttet.html');
+    await historieIds(page);
+    assert.ok(page.url().startsWith(ny.base), 'endte på ' + page.url());
+    assert.deepStrictEqual(fejl, []);
+    await context.close();
+  } finally {
+    ny.stop();
+  }
+});
+
 test('forhåndsvisningen registrerer ingen service worker', async () => {
   const { context, page, fejl } = await nySide('2026-11-25T12:00:00', true);
   await page.goto(server.base + 'index.html?preview=' + JUL);
