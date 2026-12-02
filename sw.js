@@ -1,6 +1,6 @@
 // Lanterneskoven: gør spillet til en app, der også virker uden internet.
 // Hæv versionen, når index.html, js/, art/ eller en historie ændres, så gamle filer ryddes op.
-const VERSION = 'lk-v23';
+const VERSION = 'lk-v24';
 const SHELL = [
   './',
   './index.html',
@@ -50,10 +50,15 @@ self.addEventListener('fetch', e => {
   // Selve siden: prøv nettet først (så nye historier kommer med), ellers den gemte udgave.
   // cache: 'no-cache' spørger altid serveren, så en kopi i browserens almindelige cache (GitHub Pages må gemme i
   // 10 minutter) aldrig giver en gammel side sammen med de nye scripts nedenfor.
+  // redirect: 'manual': en omdirigering (fx fra www til domænet uden www, eller til et nyt domæne) gives videre til
+  // browseren, som selv følger den. Kun en almindelig, vellykket side fra appens egen adresse gemmes.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' })
+        .then(res => {
+          if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); }
+          return res;
+        })
         .catch(() => caches.match('./index.html'))
     );
     return;
