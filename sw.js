@@ -1,19 +1,25 @@
 // Lanterneskoven: gør spillet til en app, der også virker uden internet.
 // Hæv versionen, når index.html, js/, art/ eller en historie ændres, så gamle filer ryddes op.
-const VERSION = 'lk-v21';
+const VERSION = 'lk-v23';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './privatliv.html',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
+  // Skrifttyperne ligger i appen selv, så intet hentes fra Google.
+  './fonts/fonts.css',
+  './fonts/grandstander.woff2',
+  './fonts/literata.woff2',
   // Motorens små scripts (js/) og billeddelene (art/).
   './js/katalog.js',
   './js/data.js',
   './js/kit.js',
+  './js/plus.js',
   './art/dele.js',
   // Historierne, så de også kan spilles uden internet.
   './stories/katalog.js',
@@ -64,12 +70,11 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Skrifttyper, ikoner og andre egne filer: gemte først, ellers hent og gem.
-  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (url.origin === location.origin || isFont) {
+  // Skrifttyper, ikoner og andre egne filer: gemte først, ellers hent og gem. Appen henter intet fra andre domæner.
+  if (url.origin === location.origin) {
     e.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => {
-        if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
         return res;
       }))
     );

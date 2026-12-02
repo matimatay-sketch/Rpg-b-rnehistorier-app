@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lanterneskoven">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: one reading column like an open picture book; banner of the forest on top, story card with the scene's picture, then big choice buttons. */
@@ -143,6 +143,7 @@ label.lab { font-family: var(--font-display); font-weight: 600; font-size: 16px;
 .w.on { background: var(--lantern); color: var(--lantern-ink); box-shadow: 0 0 0 3px var(--lantern); }
 .big .story { font-size: 24px; line-height: 1.7; }
 .big .btn { font-size: 21px; }
+a.btn { color: var(--ink); text-decoration: none; }
 .crow { display: flex; gap: 8px; }
 .crow .btn { flex: 1; min-width: 0; }
 .spk { flex: 0 0 52px; width: 52px; min-height: 52px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); cursor: pointer; display: grid; place-items: center; padding: 0; }
@@ -256,6 +257,27 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
 .ark-sted { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--muted); line-height: 1.3; }
 .ark h2 { font-size: 28px; font-weight: 800; }
 .ark p.blurb { font-size: 17px; }
+/* Lanterneskoven Plus: lås på stien og i arket, og Plus-siden med forældrespærren. */
+.st .tx .plusmaerke { font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .3px; color: var(--lantern-ink); background: var(--lantern); box-shadow: none; border-radius: 999px; padding: 2px 9px; align-self: flex-start; }
+.st.h .tx .plusmaerke { align-self: flex-end; }
+.plus-note { font-size: 15px; color: var(--muted); }
+.plus-side { display: flex; flex-direction: column; gap: 14px; }
+.plus-side .scene-art { margin: -4px 0 0; }
+.plus-side .lead { font-size: 18px; }
+.fordele { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.fordele li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 17px; line-height: 1.35; }
+#plus-trin { display: flex; flex-direction: column; gap: 12px; }
+#plus-trin > .btn, .plus-side > .btn { width: 100%; justify-content: center; text-align: center; }
+.planer { display: flex; flex-direction: column; gap: 10px; }
+.plan:hover { background: var(--surface); color: var(--ink); border-color: var(--lantern); }
+.plan { flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border-color: var(--line); }
+.plan[aria-pressed="true"] { border-color: var(--lantern); box-shadow: 0 0 0 3px var(--lantern) inset; }
+.plan .pn { font-weight: 800; font-size: 19px; }
+.plan .pp { font-family: var(--font-body); font-size: 17px; }
+.plan .pt { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+.voksen input { font: 800 26px var(--font-display); width: 120px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 14px; text-align: center; }
+.plus-ok { background: #FBF5E9; border-left: 4px solid var(--lantern); border-radius: 8px; padding: 12px 16px; font-size: 17px; }
+.linkknap { background: none; border: 0; padding: 6px 0; font: 600 15px var(--font-display); color: var(--sky); text-decoration: underline; cursor: pointer; align-self: flex-start; }
 .btn.lys { background: var(--lantern); color: var(--lantern-ink); border-color: var(--lantern); justify-content: center; text-align: center; font-weight: 800; }
 .btn.lys:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.lys[disabled] { text-decoration: none; background: var(--surface); color: var(--muted); border-color: var(--line); opacity: 1; }
@@ -353,6 +375,7 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
 <script src="js/katalog.js"></script>
 <script src="js/data.js"></script>
 <script src="js/kit.js"></script>
+<script src="js/plus.js"></script>
 <script src="art/dele.js"></script>
 <script src="stories/katalog.js"></script>
 <script>
@@ -400,6 +423,18 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { if (PREVIEW_ID) return; try { localStorage.setItem(k, v); } catch (e) {} }
   };
+  /* Lanterneskoven Plus (js/plus.js). ?plus=demo slår låsen til i denne browser, ?plus=fra rydder den.
+     Forhåndsvisningen er aldrig låst. */
+  var plusData = LK.plus.laes(store.get('lk-plus'));
+  /* Parameteren fjernes fra adressen bagefter, så en genindlæsning ikke nulstiller et køb. */
+  (function () {
+    var ny = LK.plus.fraUrl(PARAMS.get('plus'));
+    if (!ny) return;
+    plusData = ny; store.set('lk-plus', JSON.stringify(ny));
+    try { var u = new URL(location.href); u.searchParams.delete('plus'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+  })();
+  function gemPlus(d) { plusData = d; store.set('lk-plus', JSON.stringify(d)); }
+  function plusLaast(id) { return !PREVIEW_ID && !LK.plus.kanSpille(ENTRY[id], sagaIndex(id) + 1, plusData, new Date()); }
   var state;
   var kit = LK.lavKit(function () { return state; });
   var esc = kit.esc, gen = kit.gen, joinNames = kit.joinNames, friendNames = kit.friendNames, gnistNames = kit.gnistNames;
@@ -876,7 +911,7 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     $('brand').hidden = !(hjem || velkommen);
     $('indst').hidden = !(hjem || v === 'ledsager');
     $('forside').hidden = hjem || velkommen;
-    $('barr').hidden = hjem || v === 'settings' || v === 'ledsager';
+    $('barr').hidden = hjem || v === 'settings' || v === 'ledsager' || v === 'plus';
     $('stopbox').hidden = true;
     $('topp').classList.toggle('fast', !(hjem || velkommen || v === 'builder'));
   }
@@ -940,6 +975,7 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     var serier = {}, liste = [], enkelte = [], katalog = LK.katalogPoster || [];
     function stop(st, nr) {
       var done = !!lib.world['done_' + st.id];
+      if (plusLaast(st.id)) return { id: st.id, nr: nr, titel: st.title, linje: '', plus: true };
       return { id: st.id, nr: nr, titel: st.title, linje: done ? 'Gennemført' : 'Ude nu', nu: !done };
     }
     STORIES.forEach(function (st) {
@@ -964,7 +1000,7 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     if (enkelte.length) liste.push({ titel: 'Månedens eventyr', linje: 'Historier, der står for sig selv', stop: enkelte });
     if (sagaDele().length) liste.push({ titel: 'Den store fortælling', linje: 'Fire dele, der hænger sammen', stop: sagaDele().map(function (st, i) {
       var s = stop(st, i + 1);
-      if (s.nu) { s.linje = 'Del ' + (i + 1) + ' af ' + sagaDele().length; s.nu = false; }
+      if (s.nu || s.plus) { s.linje = 'Del ' + (i + 1) + ' af ' + sagaDele().length; s.nu = false; }
       return s;
     }) });
     return liste;
@@ -979,8 +1015,8 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
       '<rect x="16" y="50" width="26" height="5" rx="2" fill="var(--muted)"/></svg>';
   }
   function stopHtml(s, i) {
-    var kl = 'st' + (i % 2 === 0 ? ' h' : '') + (s.kommer ? ' slukket' : '') + (s.nu ? ' nu' : '');
-    var tx = '<span class="tx"><b>' + (s.nr ? s.nr + '. ' : '') + esc(s.titel) + '</b> <small>' + s.linje + '</small></span>';
+    var kl = 'st' + (i % 2 === 0 ? ' h' : '') + (s.kommer ? ' slukket' : '') + (s.nu ? ' nu' : '') + (s.plus ? ' plus' : '');
+    var tx = '<span class="tx"><b>' + (s.nr ? s.nr + '. ' : '') + esc(s.titel) + '</b>' + (s.linje ? ' <small>' + s.linje + '</small>' : '') + (s.plus ? '<small class="plusmaerke">Plus</small>' : '') + '</span>';
     if (s.kommer) return '<div class="' + kl + '" data-kommer="' + s.id + '">' + lygte(false) + tx + '</div>';
     return '<button type="button" class="' + kl + '" data-story="' + s.id + '">' + lygte(true, s.nu) + tx + '</button>';
   }
@@ -1045,13 +1081,16 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     var st = storyById(id);
     if (!st) return;
     arkFra = knap || null;
+    var laastPlus = plusLaast(id);
     $('ark').innerHTML = '<div class="greb" aria-hidden="true"></div>' + artHtml(st.start) +
       '<div class="ak"><p class="ark-sted">' + esc(stedTekst(id)) + '</p><h2 id="ark-titel">' + esc(st.title) + '</h2><p class="blurb">' + esc(st.blurb) + '</p>' +
-      '<button type="button" class="btn lys" id="ark-start">Start eventyret</button><button type="button" class="luk" id="ark-luk">Luk</button></div>';
+      (laastPlus ? '<p class="plus-note">' + (ENTRY[id] && ENTRY[id].serie ? 'Kapitel 1 er gratis. Resten af serien hører til Lanterneskoven Plus.' : 'Del 1 er gratis. Resten af fortællingen hører til Lanterneskoven Plus.') + '</p>' +
+        '<button type="button" class="btn lys" id="ark-start">Lås op med Plus</button>' : '<button type="button" class="btn lys" id="ark-start">Start eventyret</button>') +
+      '<button type="button" class="luk" id="ark-luk">Luk</button></div>';
     $('ark-bag').hidden = false;
     document.querySelector('.wrap').inert = true;
     document.documentElement.style.overflow = 'hidden';
-    $('ark-start').onclick = function () { setup.story = id; arkFra = null; renderLedsager(); tilToppen(); };
+    $('ark-start').onclick = laastPlus ? function () { arkFra = null; renderPlus(); tilToppen(); } : function () { setup.story = id; arkFra = null; renderLedsager(); tilToppen(); };
     $('ark-luk').onclick = function () { lukArk(); };
     $('ark-start').focus();
   }
@@ -1145,7 +1184,9 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
       '<div class="to-knapper"><button type="button" class="btn farlig" id="nulstil-ja">Nulstil</button><button type="button" class="btn main" id="nulstil-nej">Fortryd</button></div></div>' +
       '<p class="vnote" id="nulstil-d" aria-live="polite">' + (venner.length ? 'Skovens venner husker jer: ' + joinNames(venner) + '. ' : '') + 'Nulstiller I, glemmer skoven vennerne fra sagaen, gnisternes navne og hvilke historier I har gennemført. Heltene bliver.</p></div>' +
       '<div class="indst-row" id="install-row" hidden><button type="button" class="btn" id="install">Installér app</button><p class="vnote">Læg Lanterneskoven på hjemmeskærmen, så den også virker uden net.</p></div>' +
-      '<div class="indst-row"><button type="button" class="btn" id="about">Om Lanterneskoven</button></div></div>';
+      (LK.plus.laasAktiv(plusData) ? '<div class="indst-row"><button type="button" class="btn" id="plus-knap">Lanterneskoven Plus</button><p class="vnote">' + (LK.plus.harPlus(plusData) ? 'I har Plus. Tak fordi I støtter Lanterneskoven!' : 'Hele fortællingen og alle kapitler hver fredag.') + '</p></div>' : '') +
+      '<div class="indst-row"><button type="button" class="btn" id="about">Om Lanterneskoven</button></div>' +
+      '<div class="indst-row"><a class="btn" href="privatliv.html">Privatlivspolitik</a></div></div>';
     ['auto', 'big', 'bevaeg'].forEach(function (k) {
       if (!$(k)) return;
       $(k).onclick = function () {
@@ -1163,6 +1204,7 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     naarInstallerbar();
     $('install').onclick = function () { if (LK.installer) LK.installer(); };
     $('about').onclick = function () { renderWelcome(true); tilToppen(); };
+    if ($('plus-knap')) $('plus-knap').onclick = function () { renderPlus(); tilToppen(); };
   }
   /* App-delen nederst kalder denne, når browseren tilbyder (eller ikke længere tilbyder) at installere. */
   function naarInstallerbar() { var r = $('install-row'); if (r) r.hidden = !(LK.kanInstallere && LK.kanInstallere()); }
@@ -1184,6 +1226,69 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
   function grp(l, h) { return '<div class="grp"><span class="gl">' + l + '</span>' + h + '</div>'; }
   function pips(n) { var o = ''; for (var i = 1; i <= 5; i++) o += '<i class="pip' + (i <= n ? ' on' : '') + '"></i>'; return o; }
   function miniStats(h) { return '<div class="mini">' + STATS.map(function (t) { return '<div class="srow"><span class="sn">' + t[0] + '</span><span class="pips">' + pips(h.stats[t[0]] || 0) + '</span></div>'; }).join('') + '</div>'; }
+
+  /* Plus-siden: hvad Plus giver, og køb bag en forældrespærre (et regnestykke til den voksne), så et barn ikke
+     kommer til at købe. Selve købet går gennem LK.plus.koeb; indtil Google Play Billing er koblet på, virker det kun i demo. */
+  function renderPlus(tak) {
+    stopSpeak(); setView('plus');
+    var har = LK.plus.harPlus(plusData), billede = '';
+    try { billede = '<figure class="scene-art">' + LK.art.scene({ sted: 'lanternetrae', himmel: 'aften', alt: 'Lanternetræet lyser, og Uffe og Nusse er glade.',
+      figurer: [{ navn: 'nusse', x: 120, y: 190, skala: 0.7, humoer: 'glad' }, { navn: 'uffe', x: 290, y: 176, skala: 0.75, humoer: 'glad' }] }) + '</figure>'; } catch (e) {}
+    var h = '<div class="plus-side">' + billede + '<h2>Lanterneskoven Plus</h2>';
+    if (har) {
+      h += '<p class="plus-ok" role="status">' + (tak ? 'Tak! Nu er hele Lanterneskoven låst op.' : 'I har Plus. Hele Lanterneskoven er låst op.') + '</p>' +
+        '<button type="button" class="btn lys" id="plus-videre">Til historierne</button>';
+    } else {
+      h += '<p class="lead">Hele fortællingen og et nyt kapitel hver fredag. Uden reklamer, altid.</p>' +
+        '<ul class="fordele"><li><span aria-hidden="true">🏮</span><span>Hele Den store fortælling: Del 2, 3 og 4</span></li>' +
+        '<li><span aria-hidden="true">🎄</span><span>Alle kapitler i månedens serie, et nyt hver fredag</span></li>' +
+        '<li><span aria-hidden="true">📚</span><span>Alle tidligere serier, så I kan læse dem igen</span></li>' +
+        '<li><span aria-hidden="true">🌙</span><span>Ingen reklamer og ingen sporing, aldrig</span></li></ul>' +
+        '<p class="vnote">Del 1 og kapitel 1 af hver serie er altid gratis.</p>' +
+        '<div id="plus-trin"></div>' +
+        (plusData.demo ? '<p class="vnote">Demo: der bliver ikke trukket penge. <a href="?plus=fra">Slå demo fra</a></p>' : '');
+    }
+    stage.innerHTML = h + '</div>';
+    if (har) { $('plus-videre').onclick = function () { tilForside(); }; return; }
+    var trin = $('plus-trin'), plan = 'aar';
+    function start() {
+      trin.innerHTML = '<button type="button" class="btn lys" id="plus-voksen">Til en voksen: se priser</button><p class="vnote">Køb sker altid sammen med en voksen.</p>';
+      $('plus-voksen').onclick = spaerre;
+    }
+    /* Forældrespærren: gangestykker med tal fra 6 til 9, et nyt ved hvert forkert svar. */
+    function spaerre(besked) {
+      var a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+      trin.innerHTML = '<div class="spoerg voksen" role="group" aria-labelledby="gate-q"><p id="gate-q">Til den voksne: Hvad er ' + a + ' gange ' + b + '?</p>' +
+        '<input id="gate-svar" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="gate-q">' +
+        '<p class="note" id="gate-besked" role="status">' + (typeof besked === 'string' ? besked : '') + '</p>' +
+        '<div class="to-knapper"><button type="button" class="btn main" id="gate-ok">Fortsæt</button><button type="button" class="btn" id="gate-nej">Tilbage</button></div></div>';
+      $('gate-svar').focus();
+      function tjek() {
+        if (parseInt($('gate-svar').value, 10) === a * b) planer();
+        else spaerre('Det var ikke rigtigt. Her er et nyt regnestykke.');
+      }
+      $('gate-ok').onclick = tjek;
+      $('gate-svar').onkeydown = function (e) { if (e.key === 'Enter') tjek(); };
+      $('gate-nej').onclick = start;
+    }
+    function planer() {
+      trin.innerHTML = '<div class="planer" role="group" aria-label="Vælg abonnement">' + LK.plus.PLANER.map(function (p) {
+        return '<button type="button" class="btn plan" data-plan="' + p.id + '" aria-pressed="' + (p.id === plan) + '"><span class="pn">' + p.navn + '</span><span class="pp">' + p.pris + '</span><span class="pt">' + p.note + '</span></button>';
+      }).join('') + '</div>' +
+        '<button type="button" class="btn lys" id="plus-koeb">' + (plan === 'aar' ? 'Start 7 dages gratis prøve' : 'Køb Plus') + '</button>' +
+        '<p class="note" id="plus-besked" role="status"></p>' +
+        '<p class="vnote">Betales via Google Play. Abonnementet fornyes af sig selv og kan opsiges når som helst i Google Play.</p>' +
+        '<button type="button" class="linkknap" id="plus-gendan">Gendan køb</button>';
+      trin.querySelectorAll('.plan').forEach(function (b) { b.onclick = function () { plan = b.getAttribute('data-plan'); planer(); trin.querySelector('.plan[data-plan="' + plan + '"]').focus(); }; });
+      $('plus-koeb').onclick = function () {
+        var r = LK.plus.koeb(plan, plusData, new Date());
+        if (r.ok) { gemPlus(r.data); renderPlus(true); tilToppen(); }
+        else $('plus-besked').textContent = r.besked;
+      };
+      $('plus-gendan').onclick = function () { $('plus-besked').textContent = LK.plus.gendan(plusData).besked; };
+    }
+    start();
+  }
 
   var welcomed = false;
   welcomed = store.get('lk-welcomed') === '1';
@@ -1411,7 +1516,7 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
       h += awardHtml();
       h += '<div class="stats">' + (state.story === 'lantern' ? '<span>Gnister: ' + (state.gnists ? joinNames(gnistNames()) : '0') + '</span>' : '') + (friendNames(state.flags).length ? '<span>Venner: ' + joinNames(friendNames(state.flags)) + '</span>' : '') + '<span>Terningkast: ' + state.rolls + '</span>' + (state.bevaegelser > 0 ? '<span>Bevægelser: ' + state.bevaegelser + '</span>' : '') + '<span>Følgesvend: ' + esc(state.compName) + '</span></div>' +
         (ks.tekst ? '<p class="note" id="naestekap">' + ks.tekst + '</p>' : '') +
-        '<div class="choices"><button class="btn main" id="again" type="button">Læs eventyret igen</button>' + (ks.knap ? '<button class="btn" id="nextchapter" type="button">Spil næste kapitel</button>' : '') + (erMaaned(state.story) ? '<button class="btn" id="back" type="button">Tilbage til historierne</button>' : nextStory(state.story) ? '<button class="btn" id="nextstory" type="button">Spil næste del: ' + nextStory(state.story).title + '</button>' : '') + '<button class="btn" id="team" type="button">Forbedre helte</button></div>';
+        '<div class="choices"><button class="btn main" id="again" type="button">Læs eventyret igen</button>' + (ks.knap ? '<button class="btn" id="nextchapter" type="button">' + (plusLaast(ks.knap.id) ? 'Næste kapitel: lås op med Plus' : 'Spil næste kapitel') + '</button>' : '') + (erMaaned(state.story) ? '<button class="btn" id="back" type="button">Tilbage til historierne</button>' : nextStory(state.story) ? '<button class="btn" id="nextstory" type="button">' + (plusLaast(nextStory(state.story).id) ? 'Næste del: lås op med Plus' : 'Spil næste del: ' + nextStory(state.story).title) + '</button>' : '') + '<button class="btn" id="team" type="button">Forbedre helte</button></div>';
     } else {
       h += magiBar() + '<p class="note" id="wrongnote" hidden></p><div class="choices" id="choices"></div>';
     }
@@ -1423,8 +1528,8 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
     try { window.scrollTo(0, Math.max(0, stage.getBoundingClientRect().top + window.scrollY - $('topp').offsetHeight - 16)); } catch (e) {}
     if (sc.end) {
       $('again').onclick = function () { var st = state.story; fresh({ players: state.players, comp: state.comp, story: st }); enter(storyStart(st)); };
-      if ($('nextchapter')) $('nextchapter').onclick = function () { var nk = kapitelSlut(state.story).knap; fresh({ players: state.players, comp: state.comp, story: nk.id }); enter(nk.start); };
-      if ($('nextstory')) $('nextstory').onclick = function () { var ns = nextStory(state.story); fresh({ players: state.players, comp: state.comp, story: ns.id }); enter(ns.start); };
+      if ($('nextchapter')) $('nextchapter').onclick = function () { var nk = kapitelSlut(state.story).knap; if (plusLaast(nk.id)) { stopSpeak(); renderPlus(); tilToppen(); return; } fresh({ players: state.players, comp: state.comp, story: nk.id }); enter(nk.start); };
+      if ($('nextstory')) $('nextstory').onclick = function () { var ns = nextStory(state.story); if (plusLaast(ns.id)) { stopSpeak(); renderPlus(); tilToppen(); return; } fresh({ players: state.players, comp: state.comp, story: ns.id }); enter(ns.start); };
       $('team').onclick = function () { var c = state.comp; fresh({ players: state.players, comp: c }); setup.comp = c; setup.view = 'lib'; renderSetup(); };
       if ($('back')) $('back').onclick = function () { tilForside(); };
       return;

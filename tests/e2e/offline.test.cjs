@@ -140,7 +140,8 @@ test('en familie, der først åbner appen efter udgivelsen, kan spille månedshi
 
 test('en ny udgave af en historie vises ved næste besøg, selvom service workeren har en gemt udgave', async () => {
   const mappe = fs.mkdtempSync(path.join(os.tmpdir(), 'lk-frisk-'));
-  for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', 'icons', 'js', 'art', 'stories']) fs.cpSync(path.join(rod, f), path.join(mappe, f), { recursive: true });
+  // Alle filer, service workeren gemmer (SHELL i sw.js); mangler én, kan den ikke installeres.
+  for (const f of ['index.html', 'privatliv.html', 'sw.js', 'manifest.webmanifest', 'icons', 'fonts', 'js', 'art', 'stories']) fs.cpSync(path.join(rod, f), path.join(mappe, f), { recursive: true });
   const egen = await startServer(mappe);
   try {
     const { context, page, fejl } = await nySide('2026-11-25T12:00:00', true);
