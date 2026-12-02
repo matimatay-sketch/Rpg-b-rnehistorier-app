@@ -20,3 +20,11 @@ test('tools/byg-web.sh giver alle de filer, service workeren skal gemme, og ikke
   for (const f of ['tests', 'docs', 'tools', '.claude', '.github', 'README.md']) assert.ok(!existsSync(resolve(dist, f)), 'skal ikke udgives: ' + f);
   assert.match(readFileSync(resolve(dist, '_headers'), 'utf8'), /\/sw\.js\n\s+Cache-Control: no-cache/);
 });
+
+test('wrangler.jsonc udgiver dist/ under navnet lanterneskoven', () => {
+  const tekst = readFileSync(resolve(rod, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+  const k = JSON.parse(tekst);
+  assert.equal(k.name, 'lanterneskoven');
+  assert.equal(k.assets.directory, './dist');
+  assert.equal(k.main, undefined, 'kun statiske filer, ingen Worker-kode endnu');
+});
