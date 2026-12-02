@@ -4,16 +4,16 @@ Alt, hvad der skal bruges til butikken, og trinene i rækkefølge. Appen på Goo
 
 ## Det mangler stadig (ejeren)
 
-- [ ] **Domæne**, fx `lanterneskoven.dk`. Det skal pege på GitHub Pages for dette repo.
+- [x] **Domæne:** `lanterneskoven.download` (købt). Det skal pege på Cloudflare Pages (se `docs/cloudflare.md`). Overvej også `lanterneskoven.dk` som hovedadresse senere: `.download` blokeres af nogle forældre- og skolefiltre.
 - [ ] **Kontakt-e-mail** til butikken og privatlivspolitikken (erstat `[KONTAKT-E-MAIL INDSÆTTES]` i `privatliv.html`).
 - [ ] **Google Play-udviklerkonto** (25 USD én gang) på https://play.google.com/console.
 - [ ] **12 testere** (fx familie og venner med Android) til den lukkede test.
 
 ## Trin
 
-1. **Webadresse:** Sæt GitHub Pages op med domænet (Settings → Pages), og tjek, at `https://<domæne>/` viser appen, og at `https://<domæne>/privatliv.html` virker.
-2. **Pak appen:** Skriv `https://<domæne>/` på https://www.pwabuilder.com, og vælg **Android → Generate package**. Vælg pakkenavn `dk.lanterneskoven.app` (det kan ikke ændres bagefter). Gem pakken og nøglefilen (signing key) et sikkert sted. Uden nøglen kan appen aldrig opdateres.
-3. **Bekræftelsesfil:** PWABuilder giver en `assetlinks.json`. Den skal ligge på `https://<domæne>/.well-known/assetlinks.json`. Brug fingeraftrykket fra **Play Console → Opsætning → App-signering**, når Google signerer appen. (Claude kan lægge filen ind i repoet.)
+1. **Webadresse:** Sæt Cloudflare Pages op med domænet (se `docs/cloudflare.md`), og tjek, at `https://lanterneskoven.download/` viser appen, og at `https://lanterneskoven.download/privatliv.html` virker.
+2. **Pak appen:** Skriv `https://lanterneskoven.download/` på https://www.pwabuilder.com, og vælg **Android → Generate package**. Vælg pakkenavn `dk.lanterneskoven.app` (det kan ikke ændres bagefter). Gem pakken og nøglefilen (signing key) et sikkert sted. Uden nøglen kan appen aldrig opdateres.
+3. **Bekræftelsesfil:** PWABuilder giver en `assetlinks.json`. Den skal ligge på `https://lanterneskoven.download/.well-known/assetlinks.json`. Brug fingeraftrykket fra **Play Console → Opsætning → App-signering**, når Google signerer appen. (Claude kan lægge filen ind i repoet.)
 4. **Opret appen i Play Console** med teksterne og billederne nedenfor, og upload `.aab`-filen til **Lukket test**.
 5. **Lukket test:** Mindst 12 testere skal have appen installeret i 14 dage i træk. Derefter kan du søge om at udgive den.
 6. **Udgiv** til produktion.
@@ -65,7 +65,7 @@ Billederne laves igen med Playwright ud fra den rigtige app, hvis appen ændrer 
 - Deler appen data? **Nej.**
 - Begrundelse: Heltene, indstillingerne og fremskridtet gemmes kun lokalt på enheden (localStorage) og sendes aldrig nogen steder. Oplæsning bruger enhedens indbyggede stemme.
 
-**Privatlivspolitik:** `https://<domæne>/privatliv.html`
+**Privatlivspolitik:** `https://lanterneskoven.download/privatliv.html`
 
 **Indholdsklassificering (IARC):** Kategori: spil/underholdning. Ingen vold, ingen frygt (kun mild spænding), intet sprog, ingen køb og ingen brugerkommunikation. Det giver normalt **PEGI 3**.
 
