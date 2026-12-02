@@ -1,0 +1,16 @@
+/* Skrifttyperne ligger i appen selv, så den ikke henter noget fra Google (privatliv og offline).
+   Grandstander og Literata er udgivet under SIL Open Font License 1.1 (se fonts/LICENS.md). Begge er variable skrifter. */
+@font-face {
+  font-family: 'Grandstander';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url(grandstander.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(literata.woff2) format('woff2');
+}

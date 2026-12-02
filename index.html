@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lanterneskoven">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: one reading column like an open picture book; banner of the forest on top, story card with the scene's picture, then big choice buttons. */
@@ -143,6 +143,7 @@ label.lab { font-family: var(--font-display); font-weight: 600; font-size: 16px;
 .w.on { background: var(--lantern); color: var(--lantern-ink); box-shadow: 0 0 0 3px var(--lantern); }
 .big .story { font-size: 24px; line-height: 1.7; }
 .big .btn { font-size: 21px; }
+a.btn { color: var(--ink); text-decoration: none; }
 .crow { display: flex; gap: 8px; }
 .crow .btn { flex: 1; min-width: 0; }
 .spk { flex: 0 0 52px; width: 52px; min-height: 52px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); cursor: pointer; display: grid; place-items: center; padding: 0; }
@@ -1145,7 +1146,8 @@ button.st:hover .tx b { text-decoration: underline; text-decoration-color: var(-
       '<div class="to-knapper"><button type="button" class="btn farlig" id="nulstil-ja">Nulstil</button><button type="button" class="btn main" id="nulstil-nej">Fortryd</button></div></div>' +
       '<p class="vnote" id="nulstil-d" aria-live="polite">' + (venner.length ? 'Skovens venner husker jer: ' + joinNames(venner) + '. ' : '') + 'Nulstiller I, glemmer skoven vennerne fra sagaen, gnisternes navne og hvilke historier I har gennemført. Heltene bliver.</p></div>' +
       '<div class="indst-row" id="install-row" hidden><button type="button" class="btn" id="install">Installér app</button><p class="vnote">Læg Lanterneskoven på hjemmeskærmen, så den også virker uden net.</p></div>' +
-      '<div class="indst-row"><button type="button" class="btn" id="about">Om Lanterneskoven</button></div></div>';
+      '<div class="indst-row"><button type="button" class="btn" id="about">Om Lanterneskoven</button></div>' +
+      '<div class="indst-row"><a class="btn" href="privatliv.html">Privatlivspolitik</a></div></div>';
     ['auto', 'big', 'bevaeg'].forEach(function (k) {
       if (!$(k)) return;
       $(k).onclick = function () {
