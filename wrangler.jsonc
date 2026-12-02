@@ -1,0 +1,9 @@
+// Cloudflare (Workers med statiske filer): udgiver appen fra dist/, som tools/byg-web.sh bygger.
+// Navnet skal være det samme som projektets navn i Cloudflare-dashboardet.
+{
+  "name": "lanterneskoven",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -1,0 +1,7 @@
+# Cloudflare Pages: HTTP-headere for den udgivne app (kopieres til dist/ af tools/byg-web.sh).
+# Service workeren skal altid hentes frisk, så en ny VERSION når ud til familierne.
+/sw.js
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
