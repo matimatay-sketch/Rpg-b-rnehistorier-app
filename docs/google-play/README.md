@@ -5,7 +5,7 @@ Alt, hvad der skal bruges til butikken, og trinene i rækkefølge. Appen på Goo
 ## Det mangler stadig (ejeren)
 
 - [x] **Domæne:** `lanterneskoven.download` (købt). Det skal pege på Cloudflare Pages (se `docs/cloudflare.md`). Overvej også `lanterneskoven.dk` som hovedadresse senere: `.download` blokeres af nogle forældre- og skolefiltre.
-- [ ] **Kontakt-e-mail** til butikken og privatlivspolitikken (erstat `[KONTAKT-E-MAIL INDSÆTTES]` i `privatliv.html`).
+- [x] **Kontakt-e-mail:** `kontakt@lanterneskoven.download` (Cloudflare Email Routing videresender til ejeren; kan kun modtage). Står i `privatliv.html` og skal også stå i Play Console.
 - [ ] **Google Play-udviklerkonto** (25 USD én gang) på https://play.google.com/console.
 - [ ] **12 testere** (fx familie og venner med Android) til den lukkede test.
 
