@@ -1,6 +1,6 @@
 // Lanterneskoven: gør spillet til en app, der også virker uden internet.
 // Hæv versionen, når index.html, js/, art/ eller en historie ændres, så gamle filer ryddes op.
-const VERSION = 'lk-v22';
+const VERSION = 'lk-v23';
 const SHELL = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const SHELL = [
   './js/katalog.js',
   './js/data.js',
   './js/kit.js',
+  './js/plus.js',
   './art/dele.js',
   // Historierne, så de også kan spilles uden internet.
   './stories/katalog.js',
