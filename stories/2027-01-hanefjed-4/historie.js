@@ -104,7 +104,7 @@ LK.addStory(function (k) {
       ask: 'Hvad ville I sige for at låne noget, en anden holder meget af?',
       choices: [
         { label: 'Fortæl Kra, at islygterne vil glimte hele vinteren', roll: { stat: 'Fantasi', target: 6, win: 'hf4KrageOk', lose: 'hf4KrageFejl' } },
-        { label: 'Lov at give Kra koppene tilbage, blanke og pæne', roll: { stat: 'Venlighed', target: 6, win: 'hf4KrageOk', lose: 'hf4KrageFejl' } },
+        { label: 'Lov at give Kra kopperne tilbage, blanke og pæne', roll: { stat: 'Venlighed', target: 6, win: 'hf4KrageOk', lose: 'hf4KrageFejl' } },
         { label: 'Byd Kra den første islygte, hvis I må låne kopperne', roll: { stat: 'List', target: 6, win: 'hf4KrageOk', lose: 'hf4KrageFejl' } }
       ]
     },
