@@ -26,5 +26,7 @@ LK.katalog([
   { id: '2027-01-hanefjed-2', fil: 'stories/2027-01-hanefjed-2/historie.js', type: 'maaned', udgives: '2027-01-08',
     serie: { id: '2027-01-hanefjed', titel: 'Solens hanefjed' }, kapitel: 2, kapitler: 5 },
   { id: '2027-01-hanefjed-3', fil: 'stories/2027-01-hanefjed-3/historie.js', type: 'maaned', udgives: '2027-01-15',
-    serie: { id: '2027-01-hanefjed', titel: 'Solens hanefjed' }, kapitel: 3, kapitler: 5 }
+    serie: { id: '2027-01-hanefjed', titel: 'Solens hanefjed' }, kapitel: 3, kapitler: 5 },
+  { id: '2027-01-hanefjed-4', fil: 'stories/2027-01-hanefjed-4/historie.js', type: 'maaned', udgives: '2027-01-22',
+    serie: { id: '2027-01-hanefjed', titel: 'Solens hanefjed' }, kapitel: 4, kapitler: 5 }
 ]);
