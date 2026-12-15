@@ -25,6 +25,7 @@ Opskriften på selve arbejdet står i `.claude/skills/ny-historie/SKILL.md`. Læ
 - Replikker står i &laquo;&raquo;: skriv `&laquo;Hu-hu!&raquo; siger Uffe.` Brug `&hellip;` til tre prikker.
 - Skriv "I" og "jer" til børnene. Det er dem, der er heltene.
 - Ingen farlige ting, børn kan finde på at efterligne (fx at gå ud på tynd is eller røre ild).
+- **Figurerne kender ikke spillets regler.** Ingen i historien taler om terninger, træk, point eller levels. Uffes fjer "giver held, når noget bliver svært"; appen viser selv "Brug Uffes fjer (+1)" ved kastet.
 
 ## Indhold
 
@@ -43,6 +44,8 @@ Opskriften på selve arbejdet står i `.claude/skills/ny-historie/SKILL.md`. Læ
 - `text`: en liste med afsnit eller en funktion, der giver en liste.
 - `ask`: et **Spørg børnene**-spørgsmål. Hver scene har ét. Det er et åbent spørgsmål om følelser, valg eller fantasi, som ikke har et rigtigt svar ("Hvad ville I gøre, hvis …?", "Hvordan tror I, … har det?"). Ikke et quizspørgsmål.
 - Enten `choices`, `next`, `dyn` eller `end: true`.
+- **Valgene skal give mening ud fra det, der står i scenen.** Spørger et valg om noget (fx "Spørg Pjuske om hans liste"), skal teksten have nævnt det først.
+- **Ok- og Fejl-scenen skal passe til alle de valg, der fører dertil**, også magi og mester. Beskriv udfaldet, ikke én bestemt fremgangsmåde ("Til sidst har I halstørklædet"), eller giv valgene hver sin `key` og lad teksten begynde forskelligt efter `k.state.wrong[key]`.
 - Et billede i `billeder` med samme id (se nedenfor).
 
 ## Mønstre, de fire dele bruger
