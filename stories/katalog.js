@@ -20,5 +20,7 @@ LK.katalog([
   { id: '2026-12-julestjernen-3', fil: 'stories/2026-12-julestjernen-3/historie.js', type: 'maaned', udgives: '2026-12-18',
     serie: { id: '2026-12-julestjernen', titel: 'Julestjernen' }, kapitel: 3, kapitler: 4 },
   { id: '2026-12-julestjernen-4', fil: 'stories/2026-12-julestjernen-4/historie.js', type: 'maaned', udgives: '2026-12-25',
-    serie: { id: '2026-12-julestjernen', titel: 'Julestjernen' }, kapitel: 4, kapitler: 4 }
+    serie: { id: '2026-12-julestjernen', titel: 'Julestjernen' }, kapitel: 4, kapitler: 4 },
+  { id: '2027-01-hanefjed-1', fil: 'stories/2027-01-hanefjed-1/historie.js', type: 'maaned', udgives: '2027-01-01',
+    serie: { id: '2027-01-hanefjed', titel: 'Solens hanefjed' }, kapitel: 1, kapitler: 5 }
 ]);
